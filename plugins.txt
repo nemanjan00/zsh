@@ -1,0 +1,18 @@
+# oh-my-zsh libs
+ohmyzsh/ohmyzsh path:lib/history.zsh
+ohmyzsh/ohmyzsh path:lib/completion.zsh
+ohmyzsh/ohmyzsh path:lib/key-bindings.zsh
+
+# oh-my-zsh plugins
+ohmyzsh/ohmyzsh path:plugins/vi-mode
+
+Tarrasch/zsh-autoenv
+zsh-users/zsh-autosuggestions
+
+romkatv/powerlevel10k
+
+hlissner/zsh-autopair
+ael-code/zsh-colored-man-pages
+popstas/zsh-command-time
+
+agkozak/zsh-z

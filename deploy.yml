@@ -14,12 +14,10 @@
       user:
         name: "{{ ansible_facts['env']['USER'] }}"
         shell: /usr/bin/zsh
-    - name: Install zplug if not available
+    - name: Install antidote if not available
       git:
-        repo: 'https://github.com/zplug/zplug.git'
-        dest: ~/.zplug
-    #- name: Install or update deps
-      #shell: zsh -c "source ~/.zsh/index.zsh ; LANG=en_US.UTF-8 zplug install"
+        repo: 'https://github.com/mattmc3/antidote.git'
+        dest: ~/.antidote
     - name: Install it into ~/.zshrc
       lineinfile:
         path: ~/.zshrc

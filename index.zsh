@@ -8,7 +8,7 @@ POWERLEVEL9K_MODE="nerdfont-complete"
 
 export FZF_DEFAULT_COMMAND='ag -g ""'
 
-source ~/.zsh/zplug.zsh
+source ~/.zsh/antidote.zsh
 
 typeset -g POWERLEVEL9K_LEFT_SEGMENT_SEPARATOR=''
 
