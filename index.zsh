@@ -20,6 +20,8 @@ typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_VICMD_FOREGROUND=6
 
 source ~/.zsh/aliases.zsh
 source ~/.zsh/segments.zsh
+source ~/.zsh/settings.zsh
+source ~/.zsh/title.zsh
 
 setopt prompt_subst
 
