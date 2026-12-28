@@ -38,8 +38,8 @@ alias ccat='pygmentize -g'
 
 alias ccomit="claude -p 'Commit and push unstaged changes'"
 
+# Attach to the zellij session named after the current directory (or $1), creating it if needed
 zj() {
-  local s=$1
-  [[ -z $s ]] && s=$(zellij list-sessions -n 2>/dev/null | grep '\[Created' | grep -v EXITED | tail -1 | sed 's/ \[Created.*//')
-  zellij attach --create "${s:-main}"
+  local name=${1:-${${PWD:t}//[^[:alnum:]._-]/-}}
+  zellij attach --create "${name:-root}"
 }
