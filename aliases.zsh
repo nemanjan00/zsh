@@ -38,8 +38,22 @@ alias ccat='pygmentize -g'
 
 alias ccomit="claude -p 'Commit and push unstaged changes'"
 
-# Attach to the zellij session named after the current directory (or $1), creating it if needed
-zj() {
-  local name=${1:-${${PWD:t}//[^[:alnum:]._-]/-}}
-  zellij attach --create "${name:-root}"
+# tmux        attach to the zellij session named after the current directory, creating it if needed
+# tmux at     pick a zellij session from a list (attaches directly if there is only one)
+# tmux ...    anything else is passed to zellij (tmux ls)
+# Without zellij installed this is the real tmux; "command tmux" always is
+tmux() {
+  local name
+  if (( ! $+commands[zellij] )); then
+    command tmux "$@"
+  elif [[ $1 == at ]]; then
+    name=$(zellij list-sessions -n 2>/dev/null | grep '\[Created' | fzf --tac --select-1 --exit-0 --height 40% --reverse --query "$2")
+    [[ -n $name ]] && zellij attach "${name%% \[Created*}"
+  elif (( $# )); then
+    zellij "$@"
+  else
+    name=${PWD:t}
+    name=${name//[^[:alnum:]._-]/-}
+    zellij attach --create "${name:-root}"
+  fi
 }
